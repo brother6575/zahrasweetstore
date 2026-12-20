@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Discover cakes, biscuits, fresh bread and pastries at Zahra Sweet Store.">
+  <title>Zahra Sweet Store | Little treats, lots of love</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="announcement">FRESH FROM OUR OVEN, MADE WITH A LITTLE EXTRA LOVE ✦</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Zahra Sweet Store home">
+        <img class="brand-logo" src="images/zahra-sweet-store-logo.png" alt="" aria-hidden="true">
+        <span><strong>Zahra Sweet Store</strong><small>Little treats, lots of love</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#treats">Our treats</a>
+        <a href="#story">Our promise</a>
+      </div>
+      <div class="nav-actions">
+        <button class="profile-button" id="profileButton" type="button">Hi, guest · Sign in</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">◐ Dark</button>
+        <button class="icon-button cart-button" id="openCart" type="button" aria-label="Open shopping basket">Basket <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">A sweeter kind of everyday</span>
+        <h1>Baked with<br>a bit of magic.</h1>
+        <p>From celebration cakes to warm-from-the-oven bread, find your new favourite treat at Zahra's.</p>
+        <a class="primary-button" href="#treats">Find your treat <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" id="heroArt" aria-label="A freshly baked celebration cake">
+        <div class="hero-photo"></div>
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="art-label">A little joy, every day<small>Freshly baked at Zahra's</small></div>
+        <span class="floating-sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="floating-sparkle sparkle-two" aria-hidden="true">✧</span>
+      </div>
+    </section>
+
+    <section class="custom-banner reveal" aria-labelledby="customCakeHeading">
+      <div>
+        <span class="eyebrow">Made just for your celebration</span>
+        <h2 id="customCakeHeading">Dream it. We'll bake it.</h2>
+        <p>Choose your cake flavour and size, tell us your design idea, and add an inspiration photo.</p>
+      </div>
+      <button class="primary-button" id="openCustomCake" type="button">Design a custom cake <span aria-hidden="true">✦</span></button>
+    </section>
+
+    <section class="section" id="treats">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Made fresh, made for you</span><h2>Something sweet?</h2></div>
+        <p>Choose a flavour and tap a treat for details.</p>
+      </div>
+      <div class="category-row reveal" id="categoryFilters" aria-label="Filter treats">
+        <button class="category-chip active" type="button" data-category="all">All treats</button>
+        <button class="category-chip" type="button" data-category="cakes">Cakes</button>
+        <button class="category-chip" type="button" data-category="biscuits">Biscuits</button>
+        <button class="category-chip" type="button" data-category="bread">Bread</button>
+        <button class="category-chip" type="button" data-category="pastries">Pastries</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="promise" id="story">
+      <div class="promise-card reveal"><span aria-hidden="true">🥣</span><h3>Made with care</h3><p>Thoughtful ingredients in every batch, mixed gently and baked until golden.</p></div>
+      <div class="promise-card reveal"><span aria-hidden="true">☀️</span><h3>Fresh every morning</h3><p>Small-batch baking brings warm, lovely treats to your table each day.</p></div>
+      <div class="promise-card reveal"><span aria-hidden="true">💛</span><h3>A treat for everyone</h3><p>From little everyday joys to cakes made for life's sweetest celebrations.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Zahra Sweet Store · Baked with love, shared with joy.</span>
+    <span class="visit-count" id="visitCount" aria-live="polite">Visits on this device: —</span>
+    <a class="footer-link" href="tel:03011811067">Call us: 03011811067</a>
+    <a class="footer-link" href="https://wa.me/923011811067" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+    <button class="footer-link" id="cookieSettings" type="button">Cookie choices</button>
+  </footer>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <section class="cookie-banner" id="cookieBanner" aria-label="Cookie choices" hidden>
+    <div class="cookie-copy">
+      <span class="cookie-icon" aria-hidden="true">🍪</span>
+      <div><strong>A little cookie choice</strong><p>This demo does not set cookies or send analytics. It saves your choice and visit total only in this browser.</p></div>
+    </div>
+    <div class="cookie-actions">
+      <button class="secondary-button" id="rejectCookies" type="button">Reject optional</button>
+      <button class="primary-button" id="acceptCookies" type="button">Accept cookies</button>
+    </div>
+  </section>
+
+  <dialog id="loginDialog">
+    <form class="dialog-content" id="loginForm">
+      <div class="dialog-top"><div><span class="eyebrow">Welcome to Zahra's</span><h2>Your sweet little corner</h2></div><button class="close-button" type="button" data-close="loginDialog" aria-label="Close">×</button></div>
+      <p class="login-message">Choose a name to personalise your visit. This demo keeps your profile on this device and does not create an online account.</p>
+      <div class="form-field"><label for="loginName">Your name</label><input id="loginName" name="name" maxlength="32" autocomplete="nickname" placeholder="What should we call you?" required></div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" id="openSettingsFromLogin">Personalise</button><button class="primary-button" type="submit">Continue</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-content">
+      <div class="dialog-top"><div><span class="eyebrow">Make it yours</span><h2>Your store settings</h2></div><button class="close-button" type="button" data-close="settingsDialog" aria-label="Close">×</button></div>
+      <div class="form-field"><label for="settingName">Your name</label><input id="settingName" maxlength="32" placeholder="Your name"></div>
+      <div class="form-field"><label for="settingDevice">Preferred device</label><select id="settingDevice"><option value="mobile">Mobile phone</option><option value="tablet">Tablet</option><option value="desktop">Desktop / laptop</option></select><div class="field-hint">The store automatically adjusts to your screen. This saves the device you prefer to use.</div></div>
+      <div class="form-field"><label for="settingFavorite">Favourite treats</label><select id="settingFavorite"><option value="cakes">Cakes</option><option value="biscuits">Biscuits</option><option value="bread">Bread</option><option value="pastries">Pastries</option></select></div>
+      <div class="form-field"><label for="settingTheme">Store theme</label><select id="settingTheme"><option value="classic">Warm bakery</option><option value="white">White</option><option value="dark">Dark</option><option value="rose">Rose</option><option value="sage">Sage</option></select></div>
+      <div class="dialog-actions"><button class="primary-button" type="button" id="saveSettings">Save settings</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="productDialog">
+    <div class="dialog-content product-dialog-content">
+      <div class="dialog-top"><div><span class="eyebrow" id="detailCategory">Fresh from the oven</span><h2 id="detailName">A sweet treat</h2></div><button class="close-button" type="button" data-close="productDialog" aria-label="Close">×</button></div>
+      <img class="detail-image" id="detailImage" alt="">
+      <p class="detail-description" id="detailDescription"></p>
+      <div class="product-order-options">
+        <div class="form-field"><label for="detailFlavor">Choose a flavour</label><select id="detailFlavor"></select></div>
+        <div class="form-field"><label for="detailQuantity">Quantity</label><input id="detailQuantity" type="number" min="1" max="12" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="detail-bottom">
+        <span><strong class="detail-price" id="detailPrice"></strong><small class="detail-unit" id="detailUnit"></small></span>
+        <div class="detail-action-buttons">
+          <button class="secondary-button" id="detailAdd" type="button">Add to basket</button>
+          <button class="primary-button" id="detailWhatsApp" type="button">Order on WhatsApp</button>
+        </div>
+      </div>
+      <p class="whatsapp-note">WhatsApp opens a ready-to-send order. Tap Send in WhatsApp to message Zahra.</p>
+    </div>
+  </dialog>
+
+  <dialog id="customCakeDialog">
+    <form class="dialog-content custom-form" id="customCakeForm">
+      <div class="dialog-top"><div><span class="eyebrow">Your celebration, your cake</span><h2>Design a custom cake</h2></div><button class="close-button" type="button" data-close="customCakeDialog" aria-label="Close">×</button></div>
+      <p class="login-message">Custom cakes start at Rs 2,000 for 1 kg. Final design and price are confirmed with Zahra by WhatsApp.</p>
+      <div class="form-field"><label for="customName">Your name</label><input id="customName" name="name" maxlength="60" autocomplete="name" required></div>
+      <div class="form-field"><label for="customPhone">Your phone number</label><input id="customPhone" name="phone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" pattern="[0-9+() -]{7,20}" required></div>
+      <div class="custom-form-grid">
+        <div class="form-field"><label for="customFlavor">Cake flavour</label><select id="customFlavor" name="flavor"><option>Vanilla</option><option>Chocolate</option><option>Red velvet</option><option>Strawberry</option><option>Black forest</option><option>Butterscotch</option></select></div>
+        <div class="form-field"><label for="customSize">Cake size</label><select id="customSize" name="size"><option value="1">1 kg · Rs 2,000</option><option value="2">2 kg · Rs 4,000</option><option value="3">3 kg · Rs 6,000</option></select></div>
+      </div>
+      <div class="form-field"><label for="customDate">Needed for</label><input id="customDate" name="date" type="date" required></div>
+      <div class="form-field"><label for="customDesign">Describe your design</label><textarea id="customDesign" name="design" maxlength="500" placeholder="Colours, theme, writing on the cake, or any special details…" required></textarea></div>
+      <div class="form-field"><label for="customPhoto">Inspiration photo (optional)</label><input id="customPhoto" name="photo" type="file" accept="image/*"><div class="field-hint">The photo preview stays on this device. When WhatsApp opens, attach the photo in the chat to send it to Zahra.</div></div>
+      <div class="reference-heading"><strong>Need an idea?</strong><span>Choose a reference design or save a picture for later.</span></div>
+      <div class="reference-grid" id="designReferences">
+        <article class="design-reference">
+          <button type="button" class="reference-select" data-reference="Berry celebration" data-image="images/reference-birthday-cake.jpg" aria-pressed="false"><img src="images/reference-birthday-cake.jpg" alt="Layered celebration cake decorated with berries"><span>Berry celebration</span></button>
+          <a href="images/reference-birthday-cake.jpg" download>Save picture</a>
+        </article>
+        <article class="design-reference">
+          <button type="button" class="reference-select" data-reference="Blush floral" data-image="images/reference-floral-cake.jpg" aria-pressed="false"><img src="images/reference-floral-cake.jpg" alt="Blush pink cake with floral decorations"><span>Blush floral</span></button>
+          <a href="images/reference-floral-cake.jpg" download>Save picture</a>
+        </article>
+        <article class="design-reference">
+          <button type="button" class="reference-select" data-reference="Cupcake garden" data-image="images/reference-elegant-cake.jpg" aria-pressed="false"><img src="images/reference-elegant-cake.jpg" alt="Pink and cream cupcakes with strawberry decorations"><span>Cupcake garden</span></button>
+          <a href="images/reference-elegant-cake.jpg" download>Save picture</a>
+        </article>
+        <article class="design-reference">
+          <button type="button" class="reference-select" data-reference="Raspberry layers" data-image="images/reference-celebration-cake.jpg" aria-pressed="false"><img src="images/reference-celebration-cake.jpg" alt="Raspberry layer cake slice with fresh berries"><span>Raspberry layers</span></button>
+          <a href="images/reference-celebration-cake.jpg" download>Save picture</a>
+        </article>
+      </div>
+      <img class="custom-photo-preview" id="customPhotoPreview" alt="Preview of your cake inspiration photo" hidden>
+      <div class="custom-estimate">Estimated starting price <strong id="customEstimate">Rs 2,000</strong></div>
+      <div class="dialog-actions"><button class="primary-button" type="submit">Send design request on WhatsApp</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cartDialog">
+    <div class="dialog-content">
+      <div class="dialog-top"><div><span class="eyebrow">Your goodies</span><h2>Your basket</h2></div><button class="close-button" type="button" data-close="cartDialog" aria-label="Close">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">Rs 0</span></div>
+      <div class="dialog-actions"><button class="primary-button" type="button" id="checkoutButton">Continue to checkout</button></div>
+      <p class="field-hint">Choose a payment method at checkout. Orders are sent to WhatsApp for confirmation; this demo does not collect card details.</p>
+    </div>
+  </dialog>
+
+  <dialog id="checkoutDialog">
+    <form class="dialog-content" id="checkoutForm">
+      <div class="dialog-top"><div><span class="eyebrow">Almost something delicious</span><h2>Delivery & payment</h2></div><button class="close-button" type="button" data-close="checkoutDialog" aria-label="Close">×</button></div>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <div class="form-field"><label for="checkoutName">Your name</label><input id="checkoutName" name="name" maxlength="60" autocomplete="name" required></div>
+      <div class="form-field"><label for="checkoutPhone">Phone number</label><input id="checkoutPhone" name="phone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" pattern="[0-9+() -]{7,20}" required></div>
+      <div class="form-field"><label for="checkoutAddress">Delivery address</label><textarea id="checkoutAddress" name="address" maxlength="300" autocomplete="street-address" placeholder="House, street, area and city" required></textarea></div>
+      <div class="form-field"><label for="paymentMethod">Payment option</label><select id="paymentMethod" name="payment"><option value="Cash on delivery">Cash on delivery</option><option value="Mobile wallet (JazzCash / Easypaisa)">Mobile wallet (JazzCash / Easypaisa)</option><option value="Bank transfer">Bank transfer</option></select><div class="field-hint">Wallet and bank details are confirmed directly with Zahra on WhatsApp. No payment is processed on this demo site.</div></div>
+      <div class="cart-total"><span>Order total</span><span id="checkoutTotal">Rs 0</span></div>
+      <div class="dialog-actions"><button class="primary-button" type="submit">Send order to WhatsApp</button></div>
+      <p class="field-hint">Your order details are shared only after you submit and open WhatsApp.</p>
+    </form>
+  </dialog>
+</body>
+</html>
